@@ -1,3 +1,5 @@
+# Git 忽略清單：排除依賴套件、log、系統檔與弱點掃描報告，不納入版本控制
+
 # dependencies
 node_modules
 
@@ -8,3 +10,6 @@ Thumbs.db
 .DS_Store
 
 log
+
+# 弱點掃描報告（Trivy 產生，不納入版本控制）
+trivy-*-report.html
