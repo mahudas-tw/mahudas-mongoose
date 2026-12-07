@@ -2,8 +2,14 @@
 Mongoose plugin for Mahudas.
 
 ## Dependencies
-+ mahudas^0.0.3
-+ mongoose^6.7.2
++ Node.js >= 22
++ mahudas^0.3.0
++ mongoose^8.24.12
+
+> **0.1.0 版本注意事項**  
+> 從 0.1.0 開始，最低支援 Node.js 22，並改為搭配 mahudas 0.3（底層升級為 koa 3 與 @koa/router）。  
+> 升級前請先依 mahudas 0.3 的遷移說明調整 Application（路由語法、koa 3 移除的 API 等）。  
+> 若仍需在 mahudas 0.2 或 Node.js 22 以下的環境使用，請將本套件鎖定在 0.0.3。
 
 ## 使用
 ### Standalone

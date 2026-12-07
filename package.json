@@ -1,6 +1,6 @@
 {
   "name": "@mahudas/mongoose",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "description": "Mongoose plugin for Mahudas.",
   "main": "app.js",
   "scripts": {
@@ -14,9 +14,12 @@
     "url": "https://www.meshplus.com.tw/"
   },
   "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "mahudas": "^0.2.0",
-    "mongoose": "^8.2.0"
+    "mahudas": "^0.3.0",
+    "mongoose": "^8.24.12"
   },
   "devDependencies": {
     "eslint": "^8.25.0",
