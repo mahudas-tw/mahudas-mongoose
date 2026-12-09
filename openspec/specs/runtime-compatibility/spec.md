@@ -32,12 +32,16 @@
 - **WHEN** mahudas 0.3 應用程式觸發關閉流程
 - **THEN** 本 plugin 在關閉前完成 mongoose 斷線
 
-### Requirement: mongoose 維持 8.x 且含安全修補
-套件 SHALL 依賴 mongoose 8.x，且最低版本 MUST 不低於 8.24.12，確保已包含 8.x 線上已知漏洞的修補，並讓下游 model 寫法不需修改。
+### Requirement: mongoose 維持 9.x 且含安全修補
+套件 SHALL 依賴 mongoose 9.x，且最低版本 MUST 不低於 9.12.0，確保內附的 MongoDB driver 不低於 7.8.0，已包含 SRV 驗證（GHSA-qmhq-mh7j-xr7c）與 timeoutMS 連線回收（GHSA-77w5-j825-v4qm）的修補。
 
 #### Scenario: 依賴版本範圍
 - **WHEN** 讀取 `package.json` 的 dependencies
-- **THEN** `mongoose` 的版本範圍下限 ≥ 8.24.12 且不允許 9.x
+- **THEN** `mongoose` 的版本範圍下限 ≥ 9.12.0 且不允許 8.x 與 10.x
+
+#### Scenario: 鎖定的 driver 版本
+- **WHEN** 以 lock 檔安裝後執行 `npm ls mongodb`
+- **THEN** mongoose 底下的 `mongodb` 版本 ≥ 7.8.0
 
 ### Requirement: production 依賴無已知漏洞
 套件發佈時，鎖定的 production 依賴樹 MUST 不含已知漏洞；僅存在於 devDependencies 的漏洞不在此要求範圍。
