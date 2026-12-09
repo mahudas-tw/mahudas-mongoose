@@ -4,7 +4,22 @@ Mongoose plugin for Mahudas.
 ## Dependencies
 + Node.js >= 22
 + mahudas^0.3.0
-+ mongoose^8.24.12
++ mongoose^9.12.0
+
+> **0.2.0 版本注意事項**  
+> 從 0.2.0 開始，mongoose 升級為 9.x，底層的 MongoDB driver 也一起升到 7.x。這是為了修補 driver 6.x 的兩個漏洞：
+> [GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c)（使用 `mongodb+srv://` 時，連線可能被導向攻擊者的主機）與
+> [GHSA-77w5-j825-v4qm](https://github.com/advisories/GHSA-77w5-j825-v4qm)（設定 `timeoutMS` 時，可能收到其他操作的回應）。  
+> 本套件的設定方式和 model 寫法不變，但 Application 的 model 和 middleware 需要依 [mongoose 9 遷移指南](https://mongoosejs.com/docs/migrating_to_9.html) 檢查，常見的調整有：
+> + `pre` middleware 不再傳入 `next`，請改用 async function，或回傳 Promise、直接 throw 錯誤
+> + 不再支援 `isAsync` middleware（`function (next, done)`）
+> + 使用 callback 風格的自訂 method / static 不會觸發 middleware，請改成 async 或回傳 Promise
+> + `updateOne()`、`updateMany()`、`findOneAndUpdate()` 使用 update pipeline（陣列）時預設會拋錯，需要時請加上 `{ updatePipeline: true }`
+> + `schema.index()` 不再支援 `background` 選項
+> + UUID 欄位的值改為 `bson.UUID` 物件，不再是字串
+> + 連線 options 移除了 `useNewUrlParser`、`useUnifiedTopology`
+>
+> 若暫時無法升級，可以把本套件鎖定在 0.1.0，但請改用 `mongodb://` 連線字串（不要用 `mongodb+srv://`），並且不要設定 `timeoutMS`，以避開上述漏洞。
 
 > **0.1.0 版本注意事項**  
 > 從 0.1.0 開始，最低支援 Node.js 22，並改為搭配 mahudas 0.3（底層升級為 koa 3 與 @koa/router）。  
